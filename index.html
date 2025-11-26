@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glosario de Comunicación Oral y Escrita</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .students-info {
+            background: transparent;
+            border-radius: 15px;
+            padding: 10px 25px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .students-info p {
+            color: white;
+            font-size: 1.1em;
+            margin: 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .students-info strong {
+            color: white;
+            font-weight: bold;
+        }
+
+        .alphabet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .letter-btn {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .letter-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+            background: #667eea;
+            color: white;
+        }
+
+        .letter-btn.active {
+            background: #667eea;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .letter-btn.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .letter-btn.disabled:hover {
+            transform: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            background: white;
+            color: #667eea;
+        }
+
+        .words-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .words-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .word-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .word-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .word-title {
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            font-size: 1.2em;
+        }
+
+        .word-definition {
+            color: #333;
+            line-height: 1.6;
+            margin-left: 35px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .no-words {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="students-info">
+            <p><strong>👨‍🎓 Alumnos:</strong> Nathassja Capriles, Long Wu y Rubén Sequera</p>
+        </div>
+        
+        <h1>📚 Glosario de Comunicación Oral y Escrita</h1>
+        
+        <div class="alphabet-grid" id="alphabetGrid"></div>
+        
+        <div class="words-container" id="wordsContainer">
+            <div class="section-title">
+                <span class="icon">📖</span>
+                <span id="letterTitle"></span>
+            </div>
+            <div id="wordsList"></div>
+        </div>
+    </div>
+
+    <script>
+        const glossary = {
+            'A': [
+                { word: 'Argumentación', icon: '💭', def: 'Proceso de presentar razones y pruebas para defender una postura o convencer a otros sobre una idea.' },
+                { word: 'Articulación', icon: '🗣️', def: 'Pronunciación clara y precisa de los sonidos del lenguaje al hablar.' },
+                { word: 'Audiencia', icon: '👥', def: 'Conjunto de personas que reciben un mensaje oral o escrito.' }
+            ],
+            'C': [
+                { word: 'Coherencia', icon: '🔗', def: 'Relación lógica entre las ideas de un texto o discurso que le da unidad y sentido.' },
+                { word: 'Cohesión', icon: '🧲', def: 'Conexión gramatical y léxica entre las partes de un texto mediante conectores y referencias.' },
+                { word: 'Comunicación', icon: '💬', def: 'Proceso de intercambio de información entre un emisor y un receptor.' },
+                { word: 'Contexto', icon: '🌍', def: 'Conjunto de circunstancias que rodean un acto comunicativo y le dan significado.' }
+            ],
+            'D': [
+                { word: 'Dicción', icon: '🎤', def: 'Manera de pronunciar y articular las palabras al hablar.' },
+                { word: 'Discurso', icon: '📢', def: 'Mensaje verbal estructurado que se transmite en un contexto específico.' },
+                { word: 'Destinatario', icon: '📨', def: 'Persona o grupo al que se dirige un mensaje comunicativo.' }
+            ],
+            'E': [
+                { word: 'Emisor', icon: '📤', def: 'Persona que origina y transmite un mensaje en el proceso comunicativo.' },
+                { word: 'Entonación', icon: '🎵', def: 'Variación del tono de voz al hablar que transmite emociones e intenciones.' },
+                { word: 'Expresión', icon: '✍️', def: 'Manifestación de ideas, pensamientos o sentimientos mediante palabras.' }
+            ],
+            'G': [
+                { word: 'Gramática', icon: '📐', def: 'Conjunto de reglas que rigen la estructura y uso correcto de una lengua.' },
+                { word: 'Género textual', icon: '📑', def: 'Clasificación de textos según sus características formales y funcionales.' }
+            ],
+            'L': [
+                { word: 'Lenguaje', icon: '🔤', def: 'Sistema de signos utilizados para la comunicación humana.' },
+                { word: 'Lectura', icon: '📖', def: 'Proceso de interpretación y comprensión de textos escritos.' }
+            ],
+            'M': [
+                { word: 'Mensaje', icon: '💌', def: 'Información o contenido que se transmite en un acto comunicativo.' },
+                { word: 'Metalenguaje', icon: '🔍', def: 'Uso del lenguaje para hablar sobre el propio lenguaje.' }
+            ],
+            'N': [
+                { word: 'Narración', icon: '📚', def: 'Relato oral o escrito de acontecimientos reales o ficticios en secuencia temporal.' },
+                { word: 'Normativa', icon: '📏', def: 'Conjunto de reglas ortográficas y gramaticales de uso correcto de la lengua.' }
+            ],
+            'O': [
+                { word: 'Oratoria', icon: '🎭', def: 'Arte de hablar en público de manera persuasiva y elocuente.' },
+                { word: 'Ortografía', icon: '✏️', def: 'Conjunto de normas que regulan la escritura correcta de una lengua.' }
+            ],
+            'P': [
+                { word: 'Párrafo', icon: '📄', def: 'Unidad de texto compuesta por oraciones relacionadas que desarrollan una idea.' },
+                { word: 'Pragmática', icon: '🎯', def: 'Estudio del uso del lenguaje en contextos específicos y sus efectos.' },
+                { word: 'Puntuación', icon: '❗', def: 'Sistema de signos que organizan y dan sentido a los textos escritos.' }
+            ],
+            'R': [
+                { word: 'Receptor', icon: '📥', def: 'Persona que recibe e interpreta el mensaje en la comunicación.' },
+                { word: 'Redacción', icon: '📝', def: 'Acción de componer textos escritos de forma clara y ordenada.' },
+                { word: 'Retórica', icon: '🎨', def: 'Arte de utilizar el lenguaje de manera efectiva y persuasiva.' }
+            ],
+            'S': [
+                { word: 'Semántica', icon: '💡', def: 'Estudio del significado de las palabras y expresiones lingüísticas.' },
+                { word: 'Sintaxis', icon: '🔧', def: 'Parte de la gramática que estudia la estructura y orden de las palabras en oraciones.' },
+                { word: 'Síntesis', icon: '⚡', def: 'Resumen que condensa las ideas principales de un texto o discurso.' }
+            ],
+            'T': [
+                { word: 'Texto', icon: '📃', def: 'Unidad comunicativa coherente formada por enunciados con intención comunicativa.' },
+                { word: 'Tono', icon: '🎼', def: 'Actitud del emisor hacia el tema o audiencia reflejada en el lenguaje usado.' },
+                { word: 'Tipología textual', icon: '🗂️', def: 'Clasificación de textos según su estructura y función comunicativa.' }
+            ],
+            'V': [
+                { word: 'Vocabulario', icon: '📚', def: 'Conjunto de palabras que una persona conoce y utiliza en su comunicación.' },
+                { word: 'Vocalización', icon: '🎙️', def: 'Emisión de sonidos vocales al hablar con claridad y proyección adecuadas.' }
+            ]
+        };
+
+        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+        const alphabetGrid = document.getElementById('alphabetGrid');
+        const wordsContainer = document.getElementById('wordsContainer');
+        const letterTitle = document.getElementById('letterTitle');
+        const wordsList = document.getElementById('wordsList');
+
+        // Crear botones del alfabeto
+        alphabet.forEach(letter => {
+            const btn = document.createElement('button');
+            btn.className = 'letter-btn';
+            btn.textContent = letter;
+            
+            if (!glossary[letter]) {
+                btn.classList.add('disabled');
+                btn.disabled = true;
+            } else {
+                btn.addEventListener('click', () => showWords(letter, btn));
+            }
+            
+            alphabetGrid.appendChild(btn);
+        });
+
+        function showWords(letter, clickedBtn) {
+            // Remover clase active de todos los botones
+            document.querySelectorAll('.letter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Agregar clase active al botón clickeado
+            clickedBtn.classList.add('active');
+            
+            // Mostrar contenedor de palabras
+            wordsContainer.classList.add('active');
+            letterTitle.textContent = `Letra ${letter}`;
+            
+            // Limpiar lista anterior
+            wordsList.innerHTML = '';
+            
+            // Agregar palabras
+            const words = glossary[letter];
+            words.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'word-card';
+                card.innerHTML = `
+                    <div class="word-title">
+                        <span class="icon">${item.icon}</span>
+                        <span>${item.word}</span>
+                    </div>
+                    <div class="word-definition">${item.def}</div>
+                `;
+                wordsList.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
